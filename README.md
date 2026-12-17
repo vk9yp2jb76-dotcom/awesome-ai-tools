@@ -58,6 +58,23 @@
 | [OpenAI Plugins](https://github.com/openai/plugins) | 官方 Codex 插件示例 |
 | [OpenAI Skills](https://github.com/openai/skills) | 历史技能库（已弃用，参考 Plugins） |
 
+## 4. LinkedIn 公开动态、社交监听与竞争情报
+
+新增核查日期：2026-12-17。以下项目仓库均可访问且未归档；仅收藏，不安装或开启工作流。
+
+| 优先级 | 项目 | 用途 | 成本及限制 |
+|---|---|---|---|
+| S | [Social Radar](https://github.com/PusuPav/social-radar) | 关键词监听、SQLite 去重、RSS 与公开 LinkedIn 搜索索引 | MIT；支持 GitHub Actions；Google Alerts RSS 可免费使用，Brave Search API 需要密钥，Claude 分类可关闭 |
+| S | [RSSHub](https://github.com/DIYgod/RSSHub) | RSS 生成及订阅聚合，存在 LinkedIn posts 路由 | 自部署；仅使用获准的数据源，LinkedIn 路由合规性及可用性待核验 |
+| S | [changedetection.io](https://github.com/dgtlmoon/changedetection.io) | 竞品官网、新品、价格及新闻页面变化监控 | 自部署；托管和可选模型费用另计 |
+| S | [SearXNG](https://github.com/searxng/searxng) | 多搜索引擎聚合、扩展公开索引检索 | 自部署；受上游搜索引擎限制 |
+| S | [Huginn](https://github.com/huginn/huginn) | 定时监控、RSS/事件处理及通知 | 自部署；需要运行环境 |
+| A | [FreshRSS](https://github.com/FreshRSS/FreshRSS) | RSS 聚合、标签及订阅管理 | 自部署 |
+| A | [n8n](https://github.com/n8n-io/n8n) | 自动化工作流、筛选、去重和通知 | fair-code 源码可用，按其许可使用；托管和外部 API 可能收费 |
+| C | [RSS LinkedIn App](https://github.com/afonsogcardoso/RSS-linkedin-app) | LinkedIn 公司动态转 RSS 的技术参考 | 直接抓取页面，存在平台条款及稳定性风险；仅收藏参考，不启用抓取或公开发布 |
+
+复用第 2 节已有 Firecrawl、Crawl4AI，不重复计数。优先研究 Social Radar 的公开搜索索引/RSS 模式，辅以授权 RSS 源、企业官网监控及去重。LinkedIn 公开索引存在延迟和遗漏，不保证全量覆盖。不得绕过登录、访问控制或平台限制，不将竞争监控名单、内部资料或 API 密钥提交到公开仓库。部署前复核成本、许可、访问权限和实际覆盖率。
+
 ## 使用原则
 
 - 先去重、抽取相关段落、保留原始链接，再调用模型；对法律条款、数字、日期及联系人证据保留原文。
