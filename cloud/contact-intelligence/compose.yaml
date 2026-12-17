@@ -1,0 +1,15 @@
+services:
+  gateway:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - reacher
+    init: true
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  reacher:
+    image: reacherhq/backend:latest
+    expose: ["8080"]
+    restart: unless-stopped
