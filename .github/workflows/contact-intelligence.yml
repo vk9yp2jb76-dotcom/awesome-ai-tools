@@ -1,0 +1,60 @@
+name: Contact Intelligence
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/contact-intelligence.yml"]
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      request:
+        description: 'JSON request (use {"mode":"smoke"} for a synthetic test)'
+        required: true
+        default: '{"mode":"smoke"}'
+permissions:
+  contents: read
+concurrency:
+  group: contact-intelligence
+  cancel-in-progress: false
+jobs:
+  contact:
+    if: >-
+      github.event_name != 'issues' ||
+      (github.event.repository.private == true &&
+       github.event.issue.title == '[contact-intelligence]' &&
+       github.event.issue.user.login == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install open-source lookup tools
+        run: |
+          npm install -g 'git+https://github.com/openenrich/openenrich.git#570042c8b5db008aeb9026e4c2cfbd7f90712b82'
+          python -m pip install 'git+https://github.com/Sebastianrodaaa/open-hunter.git@60ba6e619c19deba571d7d4e583cfe75be1b3a82'
+      - name: Start Reacher locally
+        run: |
+          docker run -d --name reacher-ci -p 127.0.0.1:8080:8080 reacherhq/backend:latest
+          for i in $(seq 1 15); do
+            if python -c 'import socket; socket.create_connection(("127.0.0.1",8080),timeout=2).close()'; then exit 0; fi
+            sleep 2
+          done
+          echo 'Reacher did not become ready; its check may be unknown.'
+      - name: Run request
+        env:
+          PROSPEO_API_KEY: ''
+          LEADMAGIC_API_KEY: ''
+        run: python cloud/contact-intelligence/run_request.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: contact-result
+          path: contact-result/result.json
+          retention-days: 1
+          if-no-files-found: error
