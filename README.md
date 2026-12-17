@@ -26,6 +26,24 @@
 | A | [Twenty](https://github.com/twentyhq/twenty) | 客户资料、业务联系记录管理 | CRM / 自部署 |
 | 参考 | [Awesome GTM](https://github.com/loootai/awesome-gtm) | 企业研究、信息补充工具索引 | 目录 |
 
+## 2.1 Apollo 替代：开源工作邮箱查找与验证
+
+| 工具 | 功能 | 成本及限制 |
+|---|---|---|
+| [OpenEnrich](https://github.com/openenrich/openenrich) | 本地查找、验证工作邮箱、MCP | 本地引擎免费；外部数据服务另计 |
+| [Open Hunter](https://github.com/Sebastianrodaaa/open-hunter) | 公开企业邮箱查找及验证 | 开源 CLI，无付费数据 API 要求 |
+| [email-enrich](https://github.com/waterdoog/email-enrich) | 公开企业邮箱查找与证据记录 | 开源；推断地址需明确标注 |
+| [Reacher](https://github.com/reacherhq/check-if-email-exists) | 已知邮箱可用性验证 | 开源自部署；不提供联系人数据库 |
+| [OpenProspector](https://github.com/clawnify/OpenProspector) | 多供应商企业联系人信息补充 | 开源软件；第三方数据 API 可能收费 |
+
+### 商业平台免费额度（2026-12-17 核查）
+
+- [Hunter](https://help.hunter.io/en/articles/11060999-what-s-included-in-hunter-s-free-plan)：50 credits/月，主要用于邮箱。
+- [Lusha](https://www.lusha.com/pricing/)：最多 40 credits/月，邮箱 1 credit、电话 5 credits；最多 8 次电话揭示（全用于电话时）。
+- [Kaspr](https://www.kaspr.io/linkedin-chrome-extension)：免费计划含 5 电话积分、5 直接邮箱积分/月；具体 B2B 邮箱权益以账户计划为准。
+
+不保证邮箱归属、送达率或号码覆盖。开源工具不等于拥有免费全球直拨号码数据库；核对许可、维护状态及当地合规要求，不保存客户信息到本公开仓库。
+
 ## 3. 全球情报、智能体与生产力
 
 | 项目 | 用途 |
