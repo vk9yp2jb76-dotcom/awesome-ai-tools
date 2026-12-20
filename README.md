@@ -12,6 +12,7 @@
 | A | [LLMLingua](https://github.com/microsoft/LLMLingua) | 提示词和检索上下文压缩 | Python |
 | A | [tiktoken](https://github.com/openai/tiktoken) | 测量兼容编码的 token 数量 | Python |
 | A | [LiteLLM](https://github.com/BerriAI/litellm) | API 模型路由、成本追踪与预算 | API 网关 |
+| A | [ai-panel](https://github.com/ai-dashboad/ai-panel) | 开源自托管 AI API 网关 / Token 中转站，支持 OpenAI 与 Anthropic 兼容、多上游密钥池故障转移、限流与预付用量计费 | 自托管 / Docker |
 | A | [GPTCache](https://github.com/zilliztech/GPTCache) | 语义缓存，减少重复请求 | API 应用 |
 | A | [Jina Reader](https://github.com/jina-ai/reader) | 网页正文转换为适合模型的文本 | API / 自部署 |
 
